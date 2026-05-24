@@ -1,0 +1,1155 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Aerial Imaging - Precision Drone Mapping & Photography</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#1F2421',
+                        copper: '#C27D38',
+                        copperHover: '#A06227',
+                        stoneWhite: '#F4F4F2',
+                        mutedSlate: '#60656F',
+                        successGreen: '#2E7D32',
+                        alertRed: '#C62828'
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    },
+                    borderRadius: {
+                        'button': '4px'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F4F2;
+            color: #1F2421;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+        /* Custom scrollbar for premium touch */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F4F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C27D38;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A06227;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- Notification / Toast Container -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-charcoal text-white px-6 py-4 rounded shadow-2xl flex items-center space-x-3 border-l-4 border-copper">
+        <span id="toast-icon" class="text-copper">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </span>
+        <span id="toast-message" class="text-sm font-medium">Notification message</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-charcoal text-white shadow-lg border-b border-mutedSlate/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('landing')">
+                    <svg class="w-10 h-10 transform hover:rotate-12 transition-transform duration-300" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,15 15,80 35,80 50,45 65,80 85,80" fill="#C27D38" />
+                        <path d="M50,15 L65,80 C65,80 50,65 35,80 L50,15 Z" fill="#A06227" opacity="0.8"/>
+                        <circle cx="50" cy="45" r="8" fill="#1F2421" />
+                    </svg>
+                    <div>
+                        <span class="text-xl font-black tracking-wider block font-heading text-white">APEX</span>
+                        <span class="text-xs tracking-widest block text-copper -mt-1 font-semibold">AERIAL IMAGING</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" onclick="switchTab('landing')" class="text-white hover:text-copper font-medium transition-colors">Core Values</a>
+                    <a href="#services" onclick="switchTab('landing')" class="text-white hover:text-copper font-medium transition-colors">Services</a>
+                    <a href="#gallery" onclick="switchTab('landing')" class="text-white hover:text-copper font-medium transition-colors">Portfolio</a>
+                    <a href="#contact" onclick="switchTab('landing')" class="text-white hover:text-copper font-medium transition-colors">Get Quote</a>
+                    <button onclick="switchTab('portal')" class="bg-copper hover:bg-copperHover text-white px-5 py-2.5 rounded-button font-bold text-sm tracking-wide transition-all duration-200 shadow-md">
+                        Client Portal
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white focus:outline-none hover:text-copper">
+                        <svg class="h-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal/95 border-t border-mutedSlate/20 px-4 py-4 space-y-3">
+            <a href="#about" onclick="switchTab('landing'); toggleMobileMenu()" class="block text-white hover:text-copper font-medium py-2">Core Values</a>
+            <a href="#services" onclick="switchTab('landing'); toggleMobileMenu()" class="block text-white hover:text-copper font-medium py-2">Services</a>
+            <a href="#gallery" onclick="switchTab('landing'); toggleMobileMenu()" class="block text-white hover:text-copper font-medium py-2">Portfolio</a>
+            <a href="#contact" onclick="switchTab('landing'); toggleMobileMenu()" class="block text-white hover:text-copper font-medium py-2">Get Quote</a>
+            <button onclick="switchTab('portal'); toggleMobileMenu()" class="w-full bg-copper hover:bg-copperHover text-white py-3 rounded-button font-bold text-sm tracking-wide transition-all mt-2">
+                Client Portal
+            </button>
+        </div>
+    </nav>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="flex-grow">
+        
+        <!-- ========================================== -->
+        <!-- TAB 1: LANDING PAGE -->
+        <!-- ========================================== -->
+        <div id="tab-landing" class="tab-content transition-opacity duration-300">
+            
+            <!-- Hero Section -->
+            <header class="relative bg-charcoal text-white overflow-hidden py-24 md:py-36">
+                <!-- Abstract Design Layer mimicking altitude lines -->
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <svg class="w-full h-full" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,200 Q250,100 500,200 T1000,200" stroke="#C27D38" stroke-width="2" />
+                        <path d="M0,400 Q250,300 500,400 T1000,400" stroke="#C27D38" stroke-width="2" />
+                        <path d="M0,600 Q250,500 500,600 T1000,600" stroke="#C27D38" stroke-width="2" />
+                        <path d="M0,800 Q250,700 500,800 T1000,800" stroke="#C27D38" stroke-width="2" />
+                    </svg>
+                </div>
+
+                <!-- Golden Hour / Landscaping background accent -->
+                <div class="absolute right-0 bottom-0 top-0 w-full lg:w-1/2 opacity-20 lg:opacity-35 pointer-events-none">
+                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&q=80'); filter: grayscale(20%) sepia(20%);"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-transparent"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="lg:w-7/12">
+                        <span class="inline-block bg-copper/20 text-copper border border-copper/30 px-3 py-1 rounded text-xs font-bold tracking-widest uppercase mb-4">Precision Flight Services</span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-6">
+                            Life and Landscape <br/>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-copper to-amber-500">Captured with Absolute Sharpness</span>
+                        </h1>
+                        <p class="text-lg text-mutedSlate/95 max-w-xl mb-8 leading-relaxed font-body">
+                            Apex Aerial Imaging delivers premium, high-tech industrial mapping and gorgeous real estate photography with down-to-earth reliability. Experience unmatched technical discipline.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="scrollToSection('contact')" class="bg-copper hover:bg-copperHover text-white px-8 py-4 rounded-button font-bold text-base tracking-wide shadow-lg transition-all duration-200">
+                                Book Aerial Session
+                            </button>
+                            <button onclick="switchTab('portal')" class="border border-white/30 text-white hover:border-copper hover:text-copper px-8 py-4 rounded-button font-bold text-base tracking-wide bg-white/5 transition-all duration-200">
+                                Access Active Flight Logs
+                            </button>
+                        </div>
+
+                        <!-- Mini stats banner -->
+                        <div class="grid grid-cols-3 gap-6 pt-12 mt-12 border-t border-mutedSlate/30">
+                            <div>
+                                <p class="text-2xl sm:text-3xl font-black text-copper">1,200+</p>
+                                <p class="text-xs text-mutedSlate uppercase tracking-wider mt-1">Flights Logged</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl sm:text-3xl font-black text-copper">4K / 45MP</p>
+                                <p class="text-xs text-mutedSlate uppercase tracking-wider mt-1">Visual Depth</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl sm:text-3xl font-black text-copper">100%</p>
+                                <p class="text-xs text-mutedSlate uppercase tracking-wider mt-1">FAA Compliant</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Brand Values Section -->
+            <section id="about" class="py-20 bg-stoneWhite">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="text-3xl sm:text-4xl font-black text-charcoal mb-4">The Pillars of Apex</h2>
+                        <p class="text-mutedSlate font-body">Connecting high-tech capability with down-to-earth reliability to service real estate, engineering teams, and local families.</p>
+                        <div class="w-16 h-1 bg-copper mx-auto mt-4"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Card 1: Precision -->
+                        <div class="bg-white p-8 rounded shadow-md border-t-4 border-copper transition-transform duration-300 hover:-translate-y-2">
+                            <div class="w-12 h-12 bg-copper/10 rounded-full flex items-center justify-center mb-6 text-copper">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-charcoal mb-3">Precision</h3>
+                            <p class="text-sm text-mutedSlate leading-relaxed font-body">
+                                Absolute sharpness and geometric accuracy. We measure, analyze, and map with survey-grade details down to the millimeter.
+                            </p>
+                        </div>
+
+                        <!-- Card 2: Innovation -->
+                        <div class="bg-white p-8 rounded shadow-md border-t-4 border-copper transition-transform duration-300 hover:-translate-y-2">
+                            <div class="w-12 h-12 bg-copper/10 rounded-full flex items-center justify-center mb-6 text-copper">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-charcoal mb-3">Innovation</h3>
+                            <p class="text-sm text-mutedSlate leading-relaxed font-body">
+                                Utilizing top-of-the-line thermal imaging, multi-spectral drone cameras, and automated flight paths to map the unseen.
+                            </p>
+                        </div>
+
+                        <!-- Card 3: Reliability -->
+                        <div class="bg-white p-8 rounded shadow-md border-t-4 border-copper transition-transform duration-300 hover:-translate-y-2">
+                            <div class="w-12 h-12 bg-copper/10 rounded-full flex items-center justify-center mb-6 text-copper">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-charcoal mb-3">Reliability</h3>
+                            <p class="text-sm text-mutedSlate leading-relaxed font-body">
+                                Fully FAA licensed, deeply insured, and trusted by construction managers and local homeowners to capture safely and steadily.
+                            </p>
+                        </div>
+
+                        <!-- Card 4: Craftsmanship -->
+                        <div class="bg-white p-8 rounded shadow-md border-t-4 border-copper transition-transform duration-300 hover:-translate-y-2">
+                            <div class="w-12 h-12 bg-copper/10 rounded-full flex items-center justify-center mb-6 text-copper">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-charcoal mb-3">Craftsmanship</h3>
+                            <p class="text-sm text-mutedSlate leading-relaxed font-body">
+                                We transform raw high-altitude imagery into edited art pieces and clean, actionable orthomosaics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services" class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                        <div class="lg:col-span-1">
+                            <span class="text-xs font-bold tracking-widest uppercase text-copper block mb-3">Service Catalog</span>
+                            <h2 class="text-3xl sm:text-4xl font-black text-charcoal mb-6 leading-tight">Elevated Visual Engineering</h2>
+                            <p class="text-mutedSlate mb-8 leading-relaxed font-body">
+                                We design specialized flight patterns based on your exact specifications. From high-resolution marketing media to centimeter-level agricultural maps.
+                            </p>
+                            <button onclick="scrollToSection('contact')" class="bg-copper hover:bg-copperHover text-white px-6 py-3 rounded-button font-bold text-sm tracking-wide transition-all shadow-md">
+                                Customize Your Mission
+                            </button>
+                        </div>
+                        
+                        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <!-- Commercial Mapping -->
+                            <div class="bg-stoneWhite p-6 rounded border border-mutedSlate/10 relative overflow-hidden group">
+                                <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
+                                    <svg class="w-32 h-32 text-charcoal" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+                                </div>
+                                <h4 class="text-lg font-bold text-charcoal mb-2">High-Res Orthomosaics</h4>
+                                <p class="text-xs text-copper font-semibold mb-4 tracking-wider uppercase">Industrial & Mapping</p>
+                                <p class="text-sm text-mutedSlate leading-relaxed font-body">
+                                    Stitched maps with global scale accuracy for construction sites, forestry surveys, and volumetric measurements.
+                                </p>
+                            </div>
+
+                            <!-- Real Estate -->
+                            <div class="bg-stoneWhite p-6 rounded border border-mutedSlate/10 relative overflow-hidden group">
+                                <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
+                                    <svg class="w-32 h-32 text-charcoal" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+                                </div>
+                                <h4 class="text-lg font-bold text-charcoal mb-2">Premium Property Media</h4>
+                                <p class="text-xs text-copper font-semibold mb-4 tracking-wider uppercase">Residential & Luxury Listings</p>
+                                <p class="text-sm text-mutedSlate leading-relaxed font-body">
+                                    High-contrast dramatic golden-hour showcases matching your architecture designs. Best in class video reels.
+                                </p>
+                            </div>
+
+                            <!-- Industrial Inspection -->
+                            <div class="bg-stoneWhite p-6 rounded border border-mutedSlate/10 relative overflow-hidden group">
+                                <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
+                                    <svg class="w-32 h-32 text-charcoal" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+                                </div>
+                                <h4 class="text-lg font-bold text-charcoal mb-2">Thermal & Multi-Spectral</h4>
+                                <p class="text-xs text-copper font-semibold mb-4 tracking-wider uppercase">Infrastructure Surveys</p>
+                                <p class="text-sm text-mutedSlate leading-relaxed font-body">
+                                    Asset inspections for towers, roofs, agricultural assets, and critical structural elements avoiding down-time.
+                                </p>
+                            </div>
+
+                            <!-- Live Broadcast/Events -->
+                            <div class="bg-stoneWhite p-6 rounded border border-mutedSlate/10 relative overflow-hidden group">
+                                <div class="absolute -right-10 -bottom-10 opacity-5 group-hover:opacity-10 transition-opacity">
+                                    <svg class="w-32 h-32 text-charcoal" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+                                </div>
+                                <h4 class="text-lg font-bold text-charcoal mb-2">Event Cinematography</h4>
+                                <p class="text-xs text-copper font-semibold mb-4 tracking-wider uppercase">Community & Celebrations</p>
+                                <p class="text-sm text-mutedSlate leading-relaxed font-body">
+                                    Safe, certified, and unobtrusive capture of festivals, outdoor sporting matches, and private real estate.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dynamic Image Gallery -->
+            <section id="gallery" class="py-20 bg-stoneWhite">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                        <div>
+                            <span class="text-xs font-bold tracking-widest uppercase text-copper block mb-3">Portfolio Highlights</span>
+                            <h2 class="text-3xl sm:text-4xl font-black text-charcoal">Actionable Viewpoints</h2>
+                        </div>
+                        <!-- Filters -->
+                        <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="gallery-filters">
+                            <button onclick="filterGallery('all')" class="gallery-btn px-4 py-2 text-xs font-bold uppercase rounded-button bg-charcoal text-white transition-all">All Projects</button>
+                            <button onclick="filterGallery('mapping')" class="gallery-btn px-4 py-2 text-xs font-bold uppercase rounded-button bg-white text-mutedSlate border border-mutedSlate/20 hover:border-copper hover:text-copper transition-all">Mapping</button>
+                            <button onclick="filterGallery('luxury')" class="gallery-btn px-4 py-2 text-xs font-bold uppercase rounded-button bg-white text-mutedSlate border border-mutedSlate/20 hover:border-copper hover:text-copper transition-all">Residential</button>
+                            <button onclick="filterGallery('industrial')" class="gallery-btn px-4 py-2 text-xs font-bold uppercase rounded-button bg-white text-mutedSlate border border-mutedSlate/20 hover:border-copper hover:text-copper transition-all">Industrial</button>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+                        
+                        <!-- Item 1: Mapping -->
+                        <div class="gallery-item bg-white rounded shadow overflow-hidden group border border-mutedSlate/10" data-category="mapping">
+                            <div class="relative overflow-hidden aspect-video">
+                                <img src="https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8?auto=format&fit=crop&w=600&q=80" alt="Orthomosaic Plot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-4 left-4 bg-charcoal/80 text-white text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider backdrop-blur-sm">Mapping Orthomosaic</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-bold text-charcoal group-hover:text-copper transition-colors">Oak Ridge Quarry Map</h4>
+                                <p class="text-sm text-mutedSlate font-body mt-2">Precision GIS mapping covering over 240 acres of active mining terrain for calculation reports.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: Luxury Real Estate -->
+                        <div class="gallery-item bg-white rounded shadow overflow-hidden group border border-mutedSlate/10" data-category="luxury">
+                            <div class="relative overflow-hidden aspect-video">
+                                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Luxury Estate" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-4 left-4 bg-charcoal/80 text-white text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider backdrop-blur-sm">Luxury Residential</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-bold text-charcoal group-hover:text-copper transition-colors">Cascading Ridge Estate</h4>
+                                <p class="text-sm text-mutedSlate font-body mt-2">Dusk/golden hour drone capture emphasizing property boundaries, landscape design, and architectural angles.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3: Industrial -->
+                        <div class="gallery-item bg-white rounded shadow overflow-hidden group border border-mutedSlate/10" data-category="industrial">
+                            <div class="relative overflow-hidden aspect-video">
+                                <img src="https://images.unsplash.com/photo-1473876613973-469b2a73a0f5?auto=format&fit=crop&w=600&q=80" alt="Wind Turbines" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-4 left-4 bg-charcoal/80 text-white text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider backdrop-blur-sm">Industrial Inspection</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-bold text-charcoal group-hover:text-copper transition-colors">Apex Wind Field</h4>
+                                <p class="text-sm text-mutedSlate font-body mt-2">Automated structural integrity captures mapping stress points and blade alignment errors.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 4: Mapping -->
+                        <div class="gallery-item bg-white rounded shadow overflow-hidden group border border-mutedSlate/10" data-category="mapping">
+                            <div class="relative overflow-hidden aspect-video">
+                                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80" alt="Agricultural Topography" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-4 left-4 bg-charcoal/80 text-white text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider backdrop-blur-sm">Mapping & Topography</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-bold text-charcoal group-hover:text-copper transition-colors">Valley Vineyard Irrigation</h4>
+                                <p class="text-sm text-mutedSlate font-body mt-2">Multi-spectral scans highlighting hydration profiles, slope runoffs, and harvest viability.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 5: Luxury Real Estate -->
+                        <div class="gallery-item bg-white rounded shadow overflow-hidden group border border-mutedSlate/10" data-category="luxury">
+                            <div class="relative overflow-hidden aspect-video">
+                                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Mountain Property" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-4 left-4 bg-charcoal/80 text-white text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider backdrop-blur-sm">Luxury Residential</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-bold text-charcoal group-hover:text-copper transition-colors">The Highlands Chalet</h4>
+                                <p class="text-sm text-mutedSlate font-body mt-2">Showcasing a secluded vacation cabin set against sheer stone cliffs, perfect for marketing listings.</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 6: Industrial -->
+                        <div class="gallery-item bg-white rounded shadow overflow-hidden group border border-mutedSlate/10" data-category="industrial">
+                            <div class="relative overflow-hidden aspect-video">
+                                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="Highway Layout" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-4 left-4 bg-charcoal/80 text-white text-xs px-2.5 py-1 rounded font-bold uppercase tracking-wider backdrop-blur-sm">Infrastructure Inspection</span>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-lg font-bold text-charcoal group-hover:text-copper transition-colors">Interstate Concrete Check</h4>
+                                <p class="text-sm text-mutedSlate font-body mt-2">Precise concrete fracture scans over highway construction bridges under strict timeline schedules.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Before/After Mapping Precision Interactive Slider -->
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <span class="text-xs font-bold tracking-widest uppercase text-copper block mb-3">Precision Engine Demo</span>
+                            <h2 class="text-3xl sm:text-4xl font-black text-charcoal mb-6">Interactive Orthomosaic Resolution Comparison</h2>
+                            <p class="text-mutedSlate mb-6 leading-relaxed font-body">
+                                Move the slider to see the difference between public satellite imagery and Apex's sub-centimeter high-fidelity industrial orthomosaics.
+                            </p>
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-copper mt-1">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path></svg>
+                                    </span>
+                                    <div>
+                                        <p class="font-bold text-charcoal">Precision Resolution</p>
+                                        <p class="text-sm text-mutedSlate font-body">Apex captures down to 0.5 inches per pixel, revealing stress fractures and precise lines.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <span class="text-copper mt-1">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path></svg>
+                                    </span>
+                                    <div>
+                                        <p class="font-bold text-charcoal">Immediate Processing</p>
+                                        <p class="text-sm text-mutedSlate font-body">Processed assets are instantly loaded into your client portal dashboard for GIS analysis.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Slider Element -->
+                        <div class="relative h-80 sm:h-96 rounded overflow-hidden select-none border border-mutedSlate/20 shadow-lg">
+                            <!-- Sat Image (Underlay) -->
+                            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8?auto=format&fit=crop&w=1200&q=80'); filter: blur(5px) contrast(80%);">
+                                <div class="absolute top-4 left-4 bg-charcoal/80 text-white text-xs font-bold tracking-widest px-3 py-1.5 rounded uppercase">Standard Satellite</div>
+                            </div>
+                            
+                            <!-- Apex Image (Overlay Slider) -->
+                            <div id="apex-overlay" class="absolute inset-y-0 left-0 right-0 bg-cover bg-center transition-all duration-75 overflow-hidden" style="background-image: url('https://images.unsplash.com/photo-1508873535684-277a3cbcc4e8?auto=format&fit=crop&w=1200&q=80'); width: 50%;">
+                                <!-- Keep relative width labels looking fine inside the clip -->
+                                <div class="absolute top-4 right-4 bg-copper text-white text-xs font-bold tracking-widest px-3 py-1.5 rounded uppercase whitespace-nowrap">Apex Precision Scan</div>
+                            </div>
+
+                            <!-- Interactive Slider Bar -->
+                            <input type="range" min="0" max="100" value="50" id="precision-slider" class="absolute inset-0 opacity-0 cursor-ew-resize w-full h-full z-20">
+                            <!-- Visual divider line -->
+                            <div id="slider-handle" class="absolute top-0 bottom-0 w-1 bg-copper z-10 pointer-events-none" style="left: 50%;">
+                                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-copper text-white p-2 rounded-full border border-white shadow-xl">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l4-4 4 4m0 6l-4 4-4-4"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lead Capture / Quote Form Section -->
+            <section id="contact" class="py-20 bg-stoneWhite">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-lg shadow-xl overflow-hidden border border-mutedSlate/10">
+                        <div class="bg-charcoal text-white p-8 md:p-12 text-center relative overflow-hidden">
+                            <!-- Abstract elements -->
+                            <div class="absolute -right-20 -top-20 w-48 h-48 bg-copper/10 rounded-full"></div>
+                            <div class="absolute -left-20 -bottom-20 w-48 h-48 bg-copper/10 rounded-full"></div>
+                            
+                            <span class="text-xs font-bold tracking-widest uppercase text-copper block mb-3 relative z-10">Get Started</span>
+                            <h2 class="text-3xl md:text-4xl font-black mb-4 relative z-10">Schedule Your Flight</h2>
+                            <p class="text-sm text-mutedSlate relative z-10 max-w-lg mx-auto font-body">
+                                Get immediate technical scope advice and dynamic budget tiers mapped to your target geographical coordinate limits.
+                            </p>
+                        </div>
+
+                        <form id="contactForm" onsubmit="handleQuoteSubmit(event)" class="p-8 md:p-12 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-charcoal uppercase tracking-wider mb-2" for="client-name">Your Name</label>
+                                    <input required type="text" id="client-name" class="w-full bg-stoneWhite border border-mutedSlate/20 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-copper font-body text-sm" placeholder="Sarah Jenkins">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-charcoal uppercase tracking-wider mb-2" for="client-email">Email Address</label>
+                                    <input required type="email" id="client-email" class="w-full bg-stoneWhite border border-mutedSlate/20 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-copper font-body text-sm" placeholder="sarah@yourfirm.com">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-charcoal uppercase tracking-wider mb-2" for="service-type">Mission Type</label>
+                                    <select id="service-type" class="w-full bg-stoneWhite border border-mutedSlate/20 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-copper font-body text-sm">
+                                        <option value="Precision Orthomosaic">Precision Orthomosaic (Industrial)</option>
+                                        <option value="Residential Photography">Residential Showcase (Real Estate)</option>
+                                        <option value="Infrastructure Thermal Scan">Infrastructure Thermal Scan (Specialized)</option>
+                                        <option value="Community Event Cinema">Event Cinematography</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-charcoal uppercase tracking-wider mb-2" for="flight-date">Target Flight Date</label>
+                                    <input required type="date" id="flight-date" class="w-full bg-stoneWhite border border-mutedSlate/20 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-copper font-body text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal uppercase tracking-wider mb-2" for="flight-coordinates">Target Area Location (City or Coordinates)</label>
+                                <input required type="text" id="flight-coordinates" class="w-full bg-stoneWhite border border-mutedSlate/20 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-copper font-body text-sm" placeholder="e.g. 35.2271° N, 80.8431° W or Charlotte, NC">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal uppercase tracking-wider mb-2" for="client-notes">Mission Objectives / Specific Instructions</label>
+                                <textarea id="client-notes" rows="4" class="w-full bg-stoneWhite border border-mutedSlate/20 rounded px-4 py-3 focus:outline-none focus:ring-1 focus:ring-copper font-body text-sm" placeholder="Describe key deliverables (e.g. elevation reports, raw volumetric data, golden-hour twilight highlight reels)..."></textarea>
+                            </div>
+
+                            <div class="pt-4">
+                                <button type="submit" class="w-full bg-copper hover:bg-copperHover text-white py-4 rounded-button font-bold text-base tracking-wide shadow-lg transition-all duration-200">
+                                    Submit Mission Request
+                                </button>
+                                <p class="text-center text-xs text-mutedSlate font-body mt-4">
+                                    Submitting this form adds your temporary request directly to your personalized live simulation dashboard inside the Client Portal tab.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: CLIENT PORTAL -->
+        <!-- ========================================== -->
+        <div id="tab-portal" class="tab-content hidden transition-opacity duration-300">
+            
+            <!-- Dashboard Cover Banner -->
+            <header class="bg-charcoal text-white py-12 border-b border-mutedSlate/20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <span class="text-xs font-bold tracking-widest uppercase text-copper block mb-2">Authenticated Client Area</span>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-successGreen rounded-full animate-pulse"></div>
+                                <h1 id="client-portal-header" class="text-3xl font-black">Welcome Back, Sarah Jenkins</h1>
+                            </div>
+                            <p class="text-sm text-mutedSlate font-body mt-1">Enterprise Developer Account • FAA Authorization Active</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="openSimulationAlert()" class="bg-charcoal border border-mutedSlate/30 hover:border-copper hover:text-copper text-white px-4 py-2 rounded-button font-bold text-xs uppercase tracking-wider transition-all">
+                                Diagnostic Status
+                            </button>
+                            <button onclick="scrollToPortalBooking()" class="bg-copper hover:bg-copperHover text-white px-5 py-2.5 rounded-button font-bold text-xs uppercase tracking-wider transition-all shadow-md">
+                                Request New Flight
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Core Dashboard Grid -->
+            <section class="py-12 bg-stoneWhite">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                    
+                    <!-- Top Diagnostics Cards: Weather, Flight Clearances -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        
+                        <!-- Airspace Clearance (Success State) -->
+                        <div class="bg-white p-6 rounded shadow border-l-4 border-successGreen">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-xs font-bold text-mutedSlate uppercase tracking-widest">LAANC Airspace Clearance</p>
+                                    <p class="text-2xl font-black text-charcoal mt-1">Authorized</p>
+                                </div>
+                                <span class="bg-successGreen/10 text-successGreen text-xs font-bold px-2.5 py-1 rounded-full uppercase">Class G & C OK</span>
+                            </div>
+                            <p class="text-xs text-mutedSlate leading-relaxed font-body">
+                                Grid automated lock cleared for FAA Part 107. Your operational coordinates sit outside absolute restricted flight zones.
+                            </p>
+                        </div>
+
+                        <!-- Local Weather Advisory (Success State) -->
+                        <div class="bg-white p-6 rounded shadow border-l-4 border-successGreen">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-xs font-bold text-mutedSlate uppercase tracking-widest">Target Air Conditions</p>
+                                    <p class="text-2xl font-black text-charcoal mt-1">Optimal (9 mph)</p>
+                                </div>
+                                <span class="bg-successGreen/10 text-successGreen text-xs font-bold px-2.5 py-1 rounded-full uppercase">Good to Go</span>
+                            </div>
+                            <p class="text-xs text-mutedSlate leading-relaxed font-body">
+                                Wind speeds remain well below the 20 mph max threshold. Visibility levels currently record optimal at 10+ miles.
+                            </p>
+                        </div>
+
+                        <!-- Red Flag Flight Critical Warnings (Dynamic Warning Mode) -->
+                        <div class="bg-white p-6 rounded shadow border-l-4 border-alertRed">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-xs font-bold text-mutedSlate uppercase tracking-widest">Active TFR Advisories</p>
+                                    <p class="text-2xl font-black text-charcoal mt-1">1 Restriction</p>
+                                </div>
+                                <span class="bg-alertRed/10 text-alertRed text-xs font-bold px-2.5 py-1 rounded-full uppercase">Notice Issued</span>
+                            </div>
+                            <p class="text-xs text-mutedSlate leading-relaxed font-body">
+                                Temporary local flight restriction active 15 miles North due to local civic events. High vigilance required.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Main Section: Bookings & Interactive Drone Flight Simulator -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Left 2 Cols: Client Flight Orders -->
+                        <div class="lg:col-span-2 space-y-8">
+                            
+                            <div class="bg-white p-8 rounded shadow-md border border-mutedSlate/10">
+                                <div class="flex items-center justify-between border-b border-stoneWhite pb-6 mb-6">
+                                    <div>
+                                        <h3 class="text-xl font-bold text-charcoal">Active Mission Deliverables</h3>
+                                        <p class="text-xs text-mutedSlate font-body mt-1">Track ongoing missions, process maps, or download high-res files.</p>
+                                    </div>
+                                    <span class="text-xs font-bold text-copper uppercase bg-copper/10 px-3 py-1.5 rounded" id="flight-counter">3 Total Missions</span>
+                                </div>
+
+                                <!-- Dynamic Booking List Container -->
+                                <div id="bookings-container" class="space-y-6">
+                                    <!-- Dynamic content injected here by JavaScript -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Right 1 Col: Flight Status & Interactive Simulated Drone Telemetry (High Tech) -->
+                        <div class="lg:col-span-1 space-y-8">
+                            
+                            <div class="bg-charcoal text-white p-6 rounded shadow-md border border-mutedSlate/30 relative overflow-hidden">
+                                <div class="relative z-10">
+                                    <span class="text-xs font-bold tracking-widest uppercase text-copper block mb-2">Live Telemetry Simulator</span>
+                                    <h3 class="text-lg font-bold text-white mb-4">Apex Quadcopter Status</h3>
+                                    
+                                    <!-- Signal Monitor -->
+                                    <div class="space-y-4 font-mono text-xs">
+                                        <div class="flex justify-between border-b border-mutedSlate/30 pb-2">
+                                            <span class="text-mutedSlate">MAPPING drone:</span>
+                                            <span class="text-successGreen font-bold" id="telemetry-connection">LINK ACTIVE</span>
+                                        </div>
+                                        <div class="flex justify-between border-b border-mutedSlate/30 pb-2">
+                                            <span class="text-mutedSlate">Altitude (AGL):</span>
+                                            <span class="text-white" id="telemetry-altitude">214 ft</span>
+                                        </div>
+                                        <div class="flex justify-between border-b border-mutedSlate/30 pb-2">
+                                            <span class="text-mutedSlate">Coordinates:</span>
+                                            <span class="text-copper" id="telemetry-gps">35.227° N, -80.843° W</span>
+                                        </div>
+                                        <div class="flex justify-between border-b border-mutedSlate/30 pb-2">
+                                            <span class="text-mutedSlate">Battery Level:</span>
+                                            <span class="text-successGreen font-bold" id="telemetry-battery">84%</span>
+                                        </div>
+                                        <div class="flex justify-between border-b border-mutedSlate/30 pb-2">
+                                            <span class="text-mutedSlate">Camera Stream:</span>
+                                            <span class="text-copper font-bold uppercase" id="telemetry-shutter">RECORDING (4K)</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Controls for Simulated Telemetry -->
+                                    <div class="mt-6 pt-6 border-t border-mutedSlate/30 flex space-x-2">
+                                        <button onclick="startTelemetrySimulation()" class="flex-1 bg-copper hover:bg-copperHover text-white py-2 px-3 rounded text-center text-xs font-bold uppercase tracking-wider transition-colors">
+                                            Launch Telemetry
+                                        </button>
+                                        <button onclick="resetTelemetry()" class="bg-mutedSlate/20 hover:bg-mutedSlate/30 text-white py-2 px-3 rounded text-center text-xs font-bold uppercase tracking-wider transition-colors border border-mutedSlate/40">
+                                            Reset
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Mini visual map overlay mock -->
+                                    <div class="mt-6 h-36 bg-stoneWhite/10 border border-mutedSlate/30 rounded flex items-center justify-center relative overflow-hidden">
+                                        <!-- Animated ping -->
+                                        <div class="absolute w-4 h-4 bg-copper rounded-full animate-ping" id="sim-map-ping" style="top: 40%; left: 60%;"></div>
+                                        <div class="absolute w-2.5 h-2.5 bg-copper rounded-full" style="top: 41%; left: 60.5%;"></div>
+                                        
+                                        <!-- Contour mapping vector simulation lines -->
+                                        <svg class="w-full h-full opacity-20" viewBox="0 0 100 100" fill="none">
+                                            <path d="M10,20 Q30,10 50,40 T90,30" stroke="white" stroke-width="0.5"/>
+                                            <path d="M10,50 Q30,40 50,70 T90,60" stroke="white" stroke-width="0.5"/>
+                                            <path d="M10,80 Q30,70 50,90 T90,80" stroke="white" stroke-width="0.5"/>
+                                        </svg>
+                                        <span class="absolute bottom-2 left-2 text-[10px] uppercase font-mono tracking-wider text-mutedSlate">Simulated Realtime Path</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white pt-16 pb-12 border-t border-mutedSlate/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-8 h-8 text-copper" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="50,15 15,80 35,80 50,45 65,80 85,80" fill="currentColor" />
+                        </svg>
+                        <span class="text-lg font-black tracking-wider font-heading">APEX AERIAL IMAGING</span>
+                    </div>
+                    <p class="text-sm text-mutedSlate font-body leading-relaxed max-w-sm">
+                        Enterprise drone mapping, thermal inspections, and premium golden hour real estate photography built on core values of precision, innovation, and trust.
+                    </p>
+                    <p class="text-xs text-mutedSlate font-body pt-2">
+                        Fully Compliant with Federal Aviation Administration (FAA) Part 107 Guidelines. Certified Commercial Remote Pilots.
+                    </p>
+                </div>
+
+                <!-- Fast Access -->
+                <div>
+                    <h5 class="text-xs font-bold uppercase text-copper tracking-widest mb-4">Navigations</h5>
+                    <ul class="space-y-3 text-sm text-mutedSlate font-body">
+                        <li><a href="#about" onclick="switchTab('landing')" class="hover:text-copper transition-colors">Core Pillars</a></li>
+                        <li><a href="#services" onclick="switchTab('landing')" class="hover:text-copper transition-colors">Specialized Missions</a></li>
+                        <li><a href="#gallery" onclick="switchTab('landing')" class="hover:text-copper transition-colors">Deliverable Portfolio</a></li>
+                        <li><a href="#contact" onclick="switchTab('landing')" class="hover:text-copper transition-colors font-semibold text-white">Get Custom Flight Plan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Tools -->
+                <div>
+                    <h5 class="text-xs font-bold uppercase text-copper tracking-widest mb-4">Client Resources</h5>
+                    <ul class="space-y-3 text-sm text-mutedSlate font-body">
+                        <li><button onclick="switchTab('portal')" class="hover:text-copper text-left transition-colors">Live Telemetry Panel</button></li>
+                        <li><button onclick="switchTab('portal')" class="hover:text-copper text-left transition-colors">LAANC Airspace Clearance</button></li>
+                        <li><button onclick="switchTab('portal')" class="hover:text-copper text-left transition-colors">Download Photogrammetry Files</button></li>
+                        <li><span class="text-xs inline-block bg-successGreen/20 text-successGreen px-2 py-0.5 rounded font-semibold">Diagnostic Engine Live</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div class="pt-8 border-t border-mutedSlate/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedSlate font-body">
+                <p>&copy; 2026 Apex Aerial Imaging LLC. All Rights Reserved. Designed in high-fidelity precision.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-copper transition-colors">FAA Compliance Policies</a>
+                    <a href="#" class="hover:text-copper transition-colors">Data Privacy Rules</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT STATE & INTERACTIONS -->
+    <!-- ========================================== -->
+    <script>
+        // Global State (In-Memory Database)
+        let mockBookings = [
+            {
+                id: "APX-9281",
+                clientName: "Sarah Jenkins",
+                clientEmail: "sarah@yourfirm.com",
+                serviceType: "Precision Orthomosaic",
+                flightDate: "2026-06-15",
+                flightCoordinates: "35.2271° N, 80.8431° W",
+                status: "Scheduled", // Scheduled, In Flight, Completed
+                progressPercentage: 20,
+                notes: "Mapping the phase 3 expansion site boundaries.",
+                deliverableUrl: "#"
+            },
+            {
+                id: "APX-8712",
+                clientName: "Sarah Jenkins",
+                clientEmail: "sarah@yourfirm.com",
+                serviceType: "Residential Showcase",
+                flightDate: "2026-05-18",
+                flightCoordinates: "Cascading Ridge Estate, NC",
+                status: "Completed",
+                progressPercentage: 100,
+                notes: "Capture cinematic sweep of high-elevation property line during golden hour twilight.",
+                deliverableUrl: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+            },
+            {
+                id: "APX-7741",
+                clientName: "Sarah Jenkins",
+                clientEmail: "sarah@yourfirm.com",
+                serviceType: "Infrastructure Thermal Scan",
+                flightDate: "2026-05-22",
+                flightCoordinates: "Highway 85 Concrete Span",
+                status: "In Flight",
+                progressPercentage: 65,
+                notes: "Live scanning structural expansion joints under ambient temperature variance.",
+                deliverableUrl: "#"
+            }
+        ];
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Tab Switcher
+        function switchTab(tabId) {
+            const landingTab = document.getElementById('tab-landing');
+            const portalTab = document.getElementById('tab-portal');
+            
+            if (tabId === 'landing') {
+                landingTab.classList.remove('hidden');
+                portalTab.classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (tabId === 'portal') {
+                landingTab.classList.add('hidden');
+                portalTab.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                renderBookings();
+            }
+        }
+
+        // Simple smooth scroll to ID
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function scrollToPortalBooking() {
+            switchTab('landing');
+            setTimeout(() => {
+                scrollToSection('contact');
+            }, 300);
+        }
+
+        // Before/After Precision Comparison Slider logic
+        const precisionSlider = document.getElementById('precision-slider');
+        const apexOverlay = document.getElementById('apex-overlay');
+        const sliderHandle = document.getElementById('slider-handle');
+
+        if (precisionSlider) {
+            precisionSlider.addEventListener('input', (e) => {
+                const sliderValue = e.target.value;
+                apexOverlay.style.width = `${sliderValue}%`;
+                sliderHandle.style.left = `${sliderValue}%`;
+            });
+        }
+
+        // Filter Gallery items
+        function filterGallery(category) {
+            // Update filter buttons styling
+            const filterBtns = document.querySelectorAll('.gallery-btn');
+            filterBtns.forEach(btn => {
+                btn.classList.remove('bg-charcoal', 'text-white');
+                btn.classList.add('bg-white', 'text-mutedSlate', 'border', 'border-mutedSlate/20');
+            });
+
+            // Highlight chosen button
+            event.currentTarget.classList.remove('bg-white', 'text-mutedSlate', 'border', 'border-mutedSlate/20');
+            event.currentTarget.classList.add('bg-charcoal', 'text-white');
+
+            // Hide/Show items
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Toast messaging notification utility
+        function triggerToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            
+            if (isSuccess) {
+                toast.style.borderColor = "#C27D38"; // copper highlight
+                toastIcon.innerHTML = `<svg class="w-6 h-6 text-copper" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+            } else {
+                toast.style.borderColor = "#C62828"; // alertRed highlight
+                toastIcon.innerHTML = `<svg class="w-6 h-6 text-alertRed" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            }
+
+            // Slide in
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            // Slide out after 5 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 5000);
+        }
+
+        // Diagnostic alert simulation modal trigger
+        function openSimulationAlert() {
+            triggerToast("Running comprehensive quadcopter sub-system diagnostic... All motors and LAANC signals healthy.", true);
+        }
+
+        // Form Submit handler
+        function handleQuoteSubmit(e) {
+            e.preventDefault();
+            
+            const nameVal = document.getElementById('client-name').value;
+            const emailVal = document.getElementById('client-email').value;
+            const serviceVal = document.getElementById('service-type').value;
+            const dateVal = document.getElementById('flight-date').value;
+            const coordsVal = document.getElementById('flight-coordinates').value;
+            const notesVal = document.getElementById('client-notes').value;
+
+            // Generate customized serial number
+            const generatedID = "APX-" + Math.floor(1000 + Math.random() * 9000);
+
+            // Save to in-memory state
+            mockBookings.unshift({
+                id: generatedID,
+                clientName: nameVal,
+                clientEmail: emailVal,
+                serviceType: serviceVal,
+                flightDate: dateVal,
+                flightCoordinates: coordsVal,
+                status: "Scheduled",
+                progressPercentage: 10,
+                notes: notesVal || "No additional criteria annotated.",
+                deliverableUrl: "#"
+            });
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+
+            // Notify user
+            triggerToast(`Success! Mission ${generatedID} has been mapped to your client dashboard schedule.`, true);
+
+            // Switch to Client Dashboard with short delay to feel nice
+            setTimeout(() => {
+                switchTab('portal');
+            }, 1500);
+        }
+
+        // Render bookings logic
+        function renderBookings() {
+            const container = document.getElementById('bookings-container');
+            const counter = document.getElementById('flight-counter');
+            
+            if (!container) return;
+            
+            counter.innerText = `${mockBookings.length} Total Missions`;
+            container.innerHTML = "";
+
+            mockBookings.forEach(booking => {
+                let statusBadge = "";
+                let progressColor = "bg-copper";
+                
+                if (booking.status === "Completed") {
+                    statusBadge = `<span class="bg-successGreen/10 text-successGreen text-xs font-bold px-3 py-1 rounded-full uppercase">Complete</span>`;
+                    progressColor = "bg-successGreen";
+                } else if (booking.status === "In Flight") {
+                    statusBadge = `<span class="bg-amber-500/10 text-amber-500 text-xs font-bold px-3 py-1 rounded-full uppercase animate-pulse">In Progress</span>`;
+                    progressColor = "bg-copper";
+                } else {
+                    statusBadge = `<span class="bg-charcoal/10 text-charcoal text-xs font-bold px-3 py-1 rounded-full uppercase">Scheduled</span>`;
+                    progressColor = "bg-mutedSlate";
+                }
+
+                const bookingCard = document.createElement('div');
+                bookingCard.className = "p-6 rounded-lg bg-stoneWhite/50 border border-mutedSlate/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 transition-all hover:bg-white hover:shadow-md";
+                bookingCard.innerHTML = `
+                    <div class="space-y-3 flex-1">
+                        <div class="flex items-center space-x-3 flex-wrap gap-y-2">
+                            <span class="font-mono text-sm font-bold text-copper">${booking.id}</span>
+                            <span class="text-charcoal font-bold text-base">• ${booking.serviceType}</span>
+                            ${statusBadge}
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-mutedSlate font-body">
+                            <div>
+                                <span class="font-bold uppercase text-[10px] tracking-wider block text-charcoal">Location Grid</span>
+                                <span>${booking.flightCoordinates}</span>
+                            </div>
+                            <div>
+                                <span class="font-bold uppercase text-[10px] tracking-wider block text-charcoal">Target Timeline</span>
+                                <span>${booking.flightDate}</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar Container -->
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[10px] font-bold uppercase tracking-widest text-mutedSlate">
+                                <span>Processing Precision</span>
+                                <span>${booking.progressPercentage}%</span>
+                            </div>
+                            <div class="w-full bg-mutedSlate/10 h-2 rounded-full overflow-hidden">
+                                <div class="h-full ${progressColor} transition-all duration-500" style="width: ${booking.progressPercentage}%"></div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs italic text-mutedSlate/90 font-body">Objectives: "${booking.notes}"</p>
+                    </div>
+
+                    <div class="flex flex-col gap-2 w-full md:w-auto">
+                        ${booking.status === "Completed" ? `
+                            <button onclick="downloadDeliverable('${booking.id}', '${booking.deliverableUrl}')" class="bg-copper hover:bg-copperHover text-white px-4 py-2.5 rounded text-xs font-bold uppercase tracking-wider text-center transition-all">
+                                Access GIS Map
+                            </button>
+                        ` : `
+                            <button onclick="simulateInspectionStatus('${booking.id}')" class="bg-charcoal hover:bg-charcoal/90 text-white px-4 py-2.5 rounded text-xs font-bold uppercase tracking-wider text-center transition-all">
+                                Ping Telemetry
+                            </button>
+                        `}
+                        <button onclick="cancelMissionPrompt('${booking.id}')" class="border border-mutedSlate/20 text-mutedSlate hover:text-alertRed hover:border-alertRed/30 px-4 py-2 rounded text-xs font-bold uppercase tracking-wider text-center transition-all">
+                            Cancel
+                        </button>
+                    </div>
+                `;
+                container.appendChild(bookingCard);
+            });
+        }
+
+        // Mock Download action
+        function downloadDeliverable(id, url) {
+            triggerToast(`Opening high-contrast photogrammetry package for ${id}...`, true);
+            setTimeout(() => {
+                window.open(url, '_blank');
+            }, 1000);
+        }
+
+        // Mock ping action
+        function simulateInspectionStatus(id) {
+            const booking = mockBookings.find(b => b.id === id);
+            if (booking) {
+                triggerToast(`Pinging Flight ${id}. Current Status: ${booking.status}. Internal systems operating normal.`, true);
+            }
+        }
+
+        // Cancel Mission
+        function cancelMissionPrompt(id) {
+            if (confirm(`Are you sure you want to cancel Aerial Flight Mission ${id}?`)) {
+                mockBookings = mockBookings.filter(b => b.id !== id);
+                triggerToast(`Mission ${id} successfully removed from schedules.`, false);
+                renderBookings();
+            }
+        }
+
+        // Telemetry Live Loop Simulation Logic
+        let telemetryInterval = null;
+        let isSimulating = false;
+
+        function startTelemetrySimulation() {
+            if (isSimulating) {
+                triggerToast("Telemetry streaming is already active.", true);
+                return;
+            }
+
+            isSimulating = true;
+            triggerToast("Live telemetry session initiated with Quadcopter model APX-V4.", true);
+            
+            const connectionLabel = document.getElementById('telemetry-connection');
+            const altitudeLabel = document.getElementById('telemetry-altitude');
+            const gpsLabel = document.getElementById('telemetry-gps');
+            const batteryLabel = document.getElementById('telemetry-battery');
+            const pingDot = document.getElementById('sim-map-ping');
+
+            connectionLabel.innerText = "STREAMING LIVE";
+            connectionLabel.className = "text-copper font-bold animate-pulse";
+
+            let baseAltitude = 214;
+            let baseBattery = 84;
+            let currentLat = 35.2271;
+            let currentLon = -80.8431;
+
+            telemetryInterval = setInterval(() => {
+                // Random variation in height
+                baseAltitude += Math.floor(Math.random() * 11) - 5;
+                if (baseAltitude < 150) baseAltitude = 150;
+                if (baseAltitude > 350) baseAltitude = 350;
+
+                // Drift Coordinates slightly
+                currentLat += (Math.random() - 0.5) * 0.0005;
+                currentLon += (Math.random() - 0.5) * 0.0005;
+
+                // Battery Drain
+                if (Math.random() > 0.7) {
+                    baseBattery -= 1;
+                }
+                if (baseBattery <= 0) {
+                    baseBattery = 100; // Reset
+                }
+
+                // Update labels
+                altitudeLabel.innerText = `${baseAltitude} ft (AGL)`;
+                gpsLabel.innerText = `${currentLat.toFixed(5)}° N, ${currentLon.toFixed(5)}° W`;
+                batteryLabel.innerText = `${baseBattery}%`;
+                
+                // Move ping marker slightly to simulate radar movement
+                const randomTop = 30 + Math.floor(Math.random() * 30);
+                const randomLeft = 50 + Math.floor(Math.random() * 30);
+                pingDot.style.top = `${randomTop}%`;
+                pingDot.style.left = `${randomLeft}%`;
+
+            }, 1200);
+        }
+
+        function resetTelemetry() {
+            if (telemetryInterval) {
+                clearInterval(telemetryInterval);
+                telemetryInterval = null;
+            }
+            isSimulating = false;
+
+            document.getElementById('telemetry-connection').innerText = "LINK ACTIVE";
+            document.getElementById('telemetry-connection').className = "text-successGreen font-bold";
+            document.getElementById('telemetry-altitude').innerText = "214 ft";
+            document.getElementById('telemetry-gps').innerText = "35.227° N, -80.843° W";
+            document.getElementById('telemetry-battery').innerText = "84%";
+            
+            const pingDot = document.getElementById('sim-map-ping');
+            pingDot.style.top = "40%";
+            pingDot.style.left = "60%";
+
+            triggerToast("Simulated drone telemetry parameters restored to base coordinates.", true);
+        }
+
+        // Initialize state on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBookings();
+        });
+    </script>
+</body>
+</html>
+
+```
