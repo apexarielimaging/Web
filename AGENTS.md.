@@ -1,0 +1,25 @@
+Apex Aerial Imaging - Spatial CRM Platform
+
+Project Overview
+
+This repository contains the proprietary client portal and mapping platform for Apex Aerial Imaging. The platform ingests drone imagery (specifically from DJI Mini 3 missions), interacts with a WebODM NodeAPI for photogrammetry processing, and serves 3D maps and orthomosaics to clients via a CesiumJS/React frontend.
+
+Tech Stack
+
+Frontend: Next.js (React), Tailwind CSS, CesiumJS (for 3D Tiles and orthomosaic rendering).
+
+Backend: Node.js API routes (interacting with local/remote WebODM Docker containers).
+
+Database: PostgreSQL (for users, map metadata, and spatial CRM ticketing).
+
+Agent Instructions & Conventions
+
+When completing tasks in this repository, Jules must adhere to the following rules:
+
+3D Rendering: Always use CesiumJS for 3D map rendering. Ensure cesium is properly configured in the Next.js environment and token management is handled via environment variables (NEXT_PUBLIC_CESIUM_TOKEN).
+
+WebODM Integration: When writing backend functions to upload images, format the payload to match the WebODM NodeAPI POST /api/projects/{project}/tasks/ endpoint. Assume the WebODM instance is running locally or on a private network.
+
+Spatial CRM (Ticketing): When building the map viewer, include logic to capture (longitude, latitude, elevation) on mouse click. This is critical for the "ticketing" feature, allowing users to drop pins on the 3D mesh.
+
+UI/UX: Use Tailwind CSS for all components. Keep the design language professional and robust (use slate, deep blue, and white).
